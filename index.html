@@ -2050,18 +2050,19 @@ a:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
 <main class="page">
 <div class="quiz-wrap">
 
-  <div class="panel quiz-head">
+  <div class="panel quiz-head" id="quiz-head">
   <h1 id="quiz-title"></h1>
   <p class="big" id="quiz-intro"></p>
   <p class="quiz-note">Pick the answer that is true, not the one you’d like to be true.<br>These are not fixed identities. They are living energies that move through us in seasons, cycles, and thresholds. We carry them all. Now is the time to get clear on which one is most alive for you.</p>
+  <p class="quiz-begin"><button type="button" class="button button-wide" id="begin" data-main>Begin</button></p>
   </div>
 
   
-  <div class="panel left" id="questions">
+  <div class="panel left" id="questions" hidden>
     <p class="progress-text" id="progress-text"></p>
     <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
     <h2 id="question-text" tabindex="-1"></h2>
-    <div class="answers" id="answers" data-main></div>
+    <div class="answers" id="answers"></div>
     <button type="button" class="link-button" id="back" hidden>Back to the last question</button>
   </div>
 
@@ -2555,15 +2556,9 @@ a:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
   <h1>What story are you living?</h1>
   <p class="start-sub">Discover which myth is moving through you now.</p>
 
-  <div class="start-quiz" data-main>
-    <p class="start-question"><span class="gate-name">Gate 1: Awakening</span><br>When life whispers that a new chapter is calling you, you…</p>
-    <a class="start-answer" href="/quiz/?first=0">Ignite the fire. You leap, act, and say yes before you’re ready, trusting momentum.</a>
-    <a class="start-answer" href="/quiz/?first=1">Come back to your body. You ground, simplify, nourish, and tend the physical before moving.</a>
-    <a class="start-answer" href="/quiz/?first=2">Listen for meaning. You reflect, journal, ask questions, and trace the symbols and storylines.</a>
-    <a class="start-answer" href="/quiz/?first=3">Follow the feeling. You tune into intuition, emotion, and inner knowing to guide your steps.</a>
-    <a class="start-answer" href="/quiz/?first=4">Descend to transform. You willingly face the shadow, release what must die, and alchemize.</a>
-    <a class="start-answer" href="/quiz/?first=5">Wait for spirit’s signal. You attune to synchronicity, destiny, guidance, and divine timing.</a>
-  </div>
+  <p class="start-lead">Seven gates. About 3 minutes. This is not a test. It’s an awakening.</p>
+  <p class="start-note">Pick the answer that is true, not the one you’d like to be true.</p>
+  <a class="start-button" data-main href="/quiz/?begin=1">Begin</a>
   <p class="start-note">Free. About three minutes. Your full result by email.</p>
   <a class="start-button start-second" data-link="booking" href="[[REMEMBRANCE BOOKING LINK]]">Book Remembrance</a>
 
@@ -3776,7 +3771,19 @@ window.shuffledAnswers = function (question) {
       }
     });
 
-    if (current < questions.length) render();
+    // The page opens on the first box alone, with Begin. Begin closes that box
+    // and opens the first gate. Someone who comes with ?begin or ?first=
+    // (from the Start page, or an older link) has already seen the directions.
+    function begin() {
+      $("quiz-head").hidden = true;
+      $("questions").hidden = false;
+      render();
+      window.scrollTo(0, 0);
+      $("question-text").focus({ preventScroll: true });
+    }
+    $("begin").addEventListener("click", begin);
+    const params = new URLSearchParams(location.search);
+    if (params.has("begin") || first !== null) begin();
   })();
 
 ;
@@ -4392,4 +4399,4 @@ window.shuffledAnswers = function (question) {
 </body>
 </html>
 
-<!-- preview-stamp 2026-12-19T06:59:15.091Z -->
+<!-- preview-stamp 2026-12-19T07:17:31.448Z -->
