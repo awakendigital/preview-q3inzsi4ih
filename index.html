@@ -308,14 +308,14 @@ body { background: #EFC59B url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIA
 .faces { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; }
 .page .panel .faces li { font-family: var(--font-accent); font-size: 22px; letter-spacing: .05em; color: var(--accent-text); }
 
-/* Each gate: its name on the first line, the question smaller underneath */
-.quiz-wrap #question-text { white-space: pre-line; font-size: 21px; line-height: 1.45; max-width: none; text-wrap: pretty; }
-.quiz-wrap #question-text::first-line { font-size: 30px; }
+/* Each gate: its name on the first line, small; the question underneath, larger (her request, 2026-12-21) */
+.quiz-wrap #question-text { white-space: pre-line; font-size: 25px; line-height: 1.4; max-width: none; text-wrap: pretty; }
+.quiz-wrap #question-text::first-line { font-size: 17px; }
 .quiz-wrap #questions button { text-wrap: pretty; }
 .start-question .gate-name { display: block; font-size: 1.3em; }
 @media (max-width: 600px) {
-  .quiz-wrap #question-text { font-size: 18px; }
-  .quiz-wrap #question-text::first-line { font-size: 25px; }
+  .quiz-wrap #question-text { font-size: 21px; }
+  .quiz-wrap #question-text::first-line { font-size: 16px; }
 }
 
 /* The result is a taste: name and painting. The rest asks for name and email. */
@@ -4399,4 +4399,4 @@ window.shuffledAnswers = function (question) {
 </body>
 </html>
 
-<!-- preview-stamp 2026-12-19T07:17:31.448Z -->
+<!-- preview-stamp 2026-12-21T05:42:28.582Z -->
