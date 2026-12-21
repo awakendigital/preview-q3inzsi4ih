@@ -342,6 +342,10 @@ body { background: #EFC59B url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIA
 /* The quiz page: the "Seven gates" line in the accent colour, so it stands apart from the title (her choice, 2026-12-19) */
 #quiz-intro { color: var(--accent-text); }
 
+/* The short taste of the result under the painting, before the email form (her words, 2026-12-21) */
+.quiz-wrap .teaser { margin: 0 auto 24px; max-width: 34em; font-family: var(--font-heading); font-style: italic; font-size: 22px; line-height: 1.4; color: var(--accent-text); text-wrap: balance; }
+@media (max-width: 600px) { .quiz-wrap .teaser { font-size: 20px; } }
+
 </style>
 <style data-pv-sheet="2" media="all">
 /* css/home.css */
@@ -2071,9 +2075,10 @@ a:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
     <p class="eyebrow">Your result</p>
     <h2 id="result-name" tabindex="-1"></h2>
     <div class="taste" aria-hidden="true"></div>
+    <p class="teaser" id="result-teaser"></p>
     <p><a class="button button-wide" id="see-result" href="/quiz/">See my result</a></p>
 
-    <h3>Where shall I send your full result?</h3>
+    <h3>To learn how to work with this energy more deeply, where shall I send your full result?</h3>
     <form class="capture" id="capture" novalidate>
       <label for="first-name">First name</label>
       <input type="text" id="first-name" name="first-name" autocomplete="given-name" required>
@@ -3661,6 +3666,16 @@ window.shuffledAnswers = function (question) {
     tieBreakOrder: ["type-one", "type-two", "type-three", "type-four", "type-five", "type-six"]
   };
 
+  // A short taste of the result, shown under the painting before the email form (her words, 2026-12-21).
+  const TEASERS = {
+    "type-one": "You are the spark of becoming: bold, alive, willing to leap into destiny. Fire is the energy underlying your life right now.",
+    "type-two": "You are the tender of what endures, called to nurture growth through patience, devotion, and embodied care. Earth is the energy underlying your life right now.",
+    "type-three": "You are a life being spoken into meaning: visionary, curious, translating insight into narrative and purpose. Air is the energy underlying your life right now.",
+    "type-four": "You lead from devotion: attuned, intuitive, guided by feeling, presence and inner knowing. Water is the energy underlying your life right now.",
+    "type-five": "You are in a descent that is not an end but a sacred beginning, willing to face the shadow and let what must die, die. Shadow is the energy underlying your life right now.",
+    "type-six": "You are attuning to clarity that is not control but communion: higher sight and sacred purpose. Ether is the energy underlying your life right now."
+  };
+
   const SUBMIT_URL = "/api/submit";
 
   (function () {
@@ -3732,6 +3747,7 @@ window.shuffledAnswers = function (question) {
       $("questions").hidden = true;
       $("finish").hidden = false;
       $("result-name").textContent = quiz.outcomes[result];
+      $("result-teaser").textContent = TEASERS[result];
       $("see-result").href = resultUrl();
       $("result-name").focus();
     }
@@ -4399,4 +4415,4 @@ window.shuffledAnswers = function (question) {
 </body>
 </html>
 
-<!-- preview-stamp 2026-12-21T05:42:28.582Z -->
+<!-- preview-stamp 2026-12-21T06:07:20.502Z -->
