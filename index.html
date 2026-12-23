@@ -383,7 +383,7 @@ body { background: #EFC59B url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIA
 
   .land    { z-index: 2; top: 40vh; left: 50%; width: max(100vw, 125vh); margin-left: calc(max(100vw, 125vh) / -2); }
   /* the sun and the moon as one, centred in the space between the menu and the first line of words */
-  .celestial { z-index: 5; top: calc(100px + 3vh); left: 50%; width: 22.75vh; height: 21vh; margin-left: -11.4vh; }
+  .celestial { z-index: 5; top: calc(80px + 2vh); left: 50%; width: 22.75vh; height: 21vh; margin-left: -11.4vh; }
   .celestial img { position: absolute; height: auto; }
   .celestial .sun  { top: 0; left: 0; width: 16.6vh; }
   .celestial .moon { top: 7.4vh; left: 9vh; width: 13.6vh; }
@@ -668,7 +668,7 @@ html:has(.home) { overflow-x: clip; }
 
   .land    { z-index: 2; top: 40vh; left: 50%; width: max(100vw, 125vh); margin-left: calc(max(100vw, 125vh) / -2); }
   /* the sun and the moon as one, centred in the space between the menu and the first line of words */
-  .celestial { z-index: 5; top: calc(100px + 3vh); left: 50%; width: 22.75vh; height: 21vh; margin-left: -11.4vh; }
+  .celestial { z-index: 5; top: calc(80px + 2vh); left: 50%; width: 22.75vh; height: 21vh; margin-left: -11.4vh; }
   .celestial img { position: absolute; height: auto; }
   .celestial .sun  { top: 0; left: 0; width: 16.6vh; }
   .celestial .moon { top: 7.4vh; left: 9vh; width: 13.6vh; }
@@ -3080,6 +3080,30 @@ window.__PREVIEW_PAGES = [
     update();
   })();
 
+  // On a wide screen the sun and moon sit halfway between the words of the menu and the first words of the page,
+  // wherever the menu falls (it can wrap onto two lines on a narrower window).
+  (function () {
+    var cel = document.querySelector('.scene .celestial');
+    if (!cel) return;
+    function centre() {
+      if (window.innerWidth <= 820) { cel.style.top = ''; return; }
+      var head = document.querySelector('.home-header, .site-header');
+      var first = document.querySelector('.opening > :not(.divider):not(.scroll-hint)');
+      var sun = cel.querySelector('.sun'), moon = cel.querySelector('.moon');
+      if (!head || !first || !sun || !moon) return;
+      var y = window.scrollY, s = 0;
+      head.querySelectorAll('nav a, .brand span').forEach(function (e) { s = Math.max(s, e.getBoundingClientRect().bottom + y); });
+      var t = first.getBoundingClientRect().top + y;
+      var h = moon.getBoundingClientRect().bottom - sun.getBoundingClientRect().top;
+      if (!(s > 0) || !(t > s + h)) { cel.style.top = ''; return; }
+      cel.style.top = (s + (t - s - h) / 2) + 'px';
+    }
+    centre();
+    window.addEventListener('resize', centre);
+    window.addEventListener('load', centre);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(centre);
+  })();
+
 ;
 // /js/menu.js
 // The menu button for phones: three lines at the far right of the header that
@@ -4872,4 +4896,4 @@ window.shuffledAnswers = function (question) {
 </body>
 </html>
 
-<!-- preview-stamp 2026-12-23T06:10:40.885Z -->
+<!-- preview-stamp 2026-12-23T06:17:41.369Z -->
