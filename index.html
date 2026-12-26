@@ -3059,6 +3059,20 @@ window.__PREVIEW_START = 0;
 window.__PREVIEW_PAGES = [
 { index: 0, route: "/", title: "Hannah Lucas Goldberg | Mythic Guide &amp; Ritual Artist", label: "Home", bodyAttrs: {"class":"home"}, sheets: [0,1,2,3],
   run: function (location, fetch, XMLHttpRequest) {
+// /js/arrive.js
+// The home page arrives gently: the painting's pieces fade in one by one as they load (see js/home.js).
+// This small file runs first, at the very top of the page, so nothing flashes before the fade begins.
+// It plays once per visit, and not at all for people who ask their device for less motion.
+(function () {
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (sessionStorage.getItem('arrived')) return;
+    sessionStorage.setItem('arrived', '1');
+    document.documentElement.classList.add('arrive');
+  } catch (e) { /* no storage: the page simply shows as usual */ }
+})();
+
+;
 // /js/home.js
   // The painting opens as the reader scrolls in, and closes again at the end.
   // Each piece: how far it moves when fully open (dx in vw, dy in vh) and how much it fades.
@@ -4985,4 +4999,4 @@ window.shuffledAnswers = function (question) {
 </body>
 </html>
 
-<!-- preview-stamp 2026-12-26T03:42:47.740Z -->
+<!-- preview-stamp 2026-12-26T03:45:16.629Z -->
