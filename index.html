@@ -560,6 +560,8 @@ html:has(.home) { overflow-x: clip; }
 /* The strapline on one line on a phone */
 @media (max-width: 520px) { .home .tagline { font-size: max(14px, calc((100vw - 28px) / 19.8)); white-space: nowrap; margin-bottom: 8px; } }
 
+/* On a short or narrow window the arrow would land on the words, so it steps aside (js/home.js) */
+.home .opening .scroll-hint.arrow.tight { display: none; }
 /* Phones: a little air between the question and the line under it, and no arrow (the first box shows there is more) */
 @media (max-width: 820px) { .home .lede { margin-top: 20px; } .home .opening .scroll-hint.arrow { display: none; } }
 
@@ -3161,6 +3163,24 @@ window.__PREVIEW_PAGES = [
   setTimeout(function () { document.querySelectorAll('.scene .el').forEach(function (e) { e.classList.add('in'); }); }, 7000);
 })();
 
+// On a short or narrow computer window the golden arrow would sit on the words under the button, so it steps aside there.
+(function () {
+  var arrow = document.querySelector('.opening .scroll-hint.arrow');
+  if (!arrow) return;
+  function fit() {
+    arrow.classList.remove('tight');
+    if (window.innerWidth <= 820) return;
+    var kids = [].slice.call(document.querySelectorAll('.opening > *')).filter(function (e) { return e !== arrow && !e.classList.contains('divider'); });
+    if (!kids.length) return;
+    var bottom = kids[kids.length - 1].getBoundingClientRect().bottom + window.scrollY;
+    if (arrow.getBoundingClientRect().top < bottom + 16) arrow.classList.add('tight');
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+
 ;
 // /js/menu.js
 // The menu button for phones: button pinned to the bottom of the screen on phones that
@@ -4999,4 +5019,4 @@ window.shuffledAnswers = function (question) {
 </body>
 </html>
 
-<!-- preview-stamp 2026-12-26T03:45:16.629Z -->
+<!-- preview-stamp 2026-12-26T03:50:22.396Z -->
